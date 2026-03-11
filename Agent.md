@@ -13,10 +13,10 @@ Choose the correct SDK based on the app type based on the codebase language:
 
 - **Docker SDK** — for all other applications (recommended default for flexibility)
 
-### HF Token
-- The environment variable **`<linked_token_for_harvesthealth>` will always be provided at execution time**.
-- Never hardcode the token. Always read it from the environment.
-- All monitoring and log‑streaming commands rely on `<linked_token_for_harvesthealth>`.
+### Required Secrets
+- The environment variable **`<linked_token_for_harvesthealth>` will always be provided at execution time**. It is used for monitoring and log‑streaming commands.
+- The environment variable **`BLABLADOR_API_KEY`** is required for accessing the Helmholtz Blablador OpenAI-compatible endpoint.
+- Never hardcode these tokens. Always read them from the environment or Hugging Face Space secrets.
 
 ### Required Files
 - `Dockerfile` (or `app.py` for Gradio/Streamlit SDKs)
@@ -61,22 +61,25 @@ Every deployment **must** expose:
   }
   ```
 
-### /run_cli
-- **Method:** POST
-- **Path:** `/run_cli`
-- **Purpose:** Execute a CLI-Anything harnessed command and return stdout/stderr
+### /api/generate
+- **Method:** POST (Gradio API endpoint)
+- **Path:** `/api/generate` or via `gradio_client.Client(url).predict("API Docs...", api_name="/generate")`
+- **Purpose:** Generate a CLI script (`cli.py`) and markdown docs (`CLI.md`) from a given string of API documentation.
 - **Request Example:**
   ```json
   {
-    "command": "cli-anything-anygen --help"
+    "data": ["API documentation text here"]
   }
   ```
 - **Response Example:**
   ```json
   {
-    "stdout": "...",
-    "stderr": "",
-    "returncode": 0
+    "data": [
+      [
+        {"orig_name": "cli.py", "name": "/tmp/gradio/cli.py", "size": 123},
+        {"orig_name": "CLI.md", "name": "/tmp/gradio/CLI.md", "size": 456}
+      ]
+    ]
   }
   ```
 
@@ -154,17 +157,24 @@ Expected: HTTP 200, valid documentation UI or JSON spec
 
 ### 3. Functional Endpoint Tests
 
-POST https://harvesthealth-supermemory.hf.space/run_cli
+POST https://harvesthealth-supermemory.hf.space/api/generate
 Payload:
 ```json
 {
-  "command": "cli-anything-anygen --help"
+  "data": ["Test API documentation string"]
 }
 ```
 Expected:
 - HTTP 200
-- JSON with key "stdout" containing the help text
-- "returncode" equal to 0
+- JSON with a "data" array containing file dictionaries with "orig_name" equal to "cli.py" and "CLI.md"
+
+*Alternative via `gradio_client`:*
+```python
+from gradio_client import Client
+client = Client("https://harvesthealth-supermemory.hf.space/")
+result = client.predict(api_input="Test API documentation", api_name="/generate")
+assert len(result) == 2 # two files returned
+```
 
 ### 4. End-to-End Behaviour
 - Confirm the UI loads (if applicable)

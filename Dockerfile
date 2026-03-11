@@ -12,7 +12,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Install web dependencies
-RUN pip install --no-cache-dir fastapi uvicorn pydantic requests click prompt_toolkit pytest
+RUN pip install --no-cache-dir fastapi uvicorn pydantic gradio requests click prompt_toolkit pytest huggingface_hub openai
 
 # Install all the CLI packages in the repo
 RUN for d in */agent-harness; do \
