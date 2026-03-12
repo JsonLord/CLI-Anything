@@ -28,15 +28,17 @@ def generate_cli(api_docs: str):
                 api_key=blablador_api_key
             )
 
-            prompt = f"""You are an expert developer building a CLI tool from API documentation following the CLI-Anything methodology.
-Your task is to generate two files based on the API docs below:
-1. 'cli.py' using the Click library and requests to wrap the API endpoints.
+            prompt = f"""You are an expert developer. Your sole task is to generate a lightweight, focused CLI tool strictly from the provided API endpoint documentation.
+Your task is to generate two minimal files based on the HTTP API endpoints below:
+1. 'cli.py' using the Click library and the 'requests' library to wrap the HTTP endpoints.
 2. 'CLI.md' explaining how to use the generated CLI.
+
+Do not attempt to convert whole applications, GUI features, or local libraries. Focus ONLY on wrapping the HTTP REST API endpoints documented below into standard CLI commands.
 
 Respond ONLY with the file contents, separated by the exact delimiter "===FILE_SEPARATOR===".
 Do not use markdown code blocks like ```python around the whole text, just provide the raw text.
 
-API Documentation:
+API Endpoint Documentation:
 {api_docs}
 
 Format your response EXACTLY like this:

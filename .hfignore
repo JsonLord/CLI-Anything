@@ -12,3 +12,17 @@ venv/
 .pytest_cache/
 .coverage
 htmlcov/
+anygen/
+audacity/
+blender/
+drawio/
+gimp/
+inkscape/
+kdenlive/
+libreoffice/
+obs-studio/
+shotcut/
+zoom/
+cli-anything-plugin/
+opencode-commands/
+assets/

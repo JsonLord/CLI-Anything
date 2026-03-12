@@ -4,8 +4,8 @@
 
 ### Target Space
 - **Profile:** `harvesthealth`
-- **Space:** `supermemory`
-- **Full Identifier:** `harvesthealth/supermemory`
+- **Space:** `agenticSeek`
+- **Full Identifier:** `harvesthealth/agenticSeek`
 - **Frontend Port:** `7860` (mandatory for all Hugging Face Spaces)
 
 ### Deployment Method
@@ -13,8 +13,12 @@ Choose the correct SDK based on the app type based on the codebase language:
 
 - **Docker SDK** — for all other applications (recommended default for flexibility)
 
+### HF Token
+- The environment variable **`HF_TOKEN` will always be provided at execution time**.
+- Never hardcode the token. Always read it from the environment.
+- All monitoring and log‑streaming commands rely on `$HF_TOKEN`.
+
 ### Required Secrets
-- The environment variable **`<linked_token_for_harvesthealth>` will always be provided at execution time**. It is used for monitoring and log‑streaming commands.
 - The environment variable **`BLABLADOR_API_KEY`** is required for accessing the Helmholtz Blablador OpenAI-compatible endpoint.
 - Never hardcode these tokens. Always read them from the environment or Hugging Face Space secrets.
 
@@ -45,7 +49,7 @@ Every deployment **must** expose:
 - **`/api-docs`**
   - Documents **all** available API endpoints.
   - Must be reachable at:
-    `https://harvesthealth-supermemory.hf.space/api-docs`
+    `https://harvesthealth-agenticseek.hf.space/api-docs`
 
 ### Functional Endpoints
 
@@ -91,7 +95,7 @@ Every deployment **must** expose:
 After any code change, run:
 
 ```bash
-hf upload harvesthealth/supermemory --repo-type=space
+hf upload harvesthealth/agenticSeek --repo-type=space
 ```
 
 This command must be executed **after updating and committing Agent.md**.
@@ -121,15 +125,15 @@ This applies even for long-running projects.
 ### Build Logs (SSE)
 ```bash
 curl -N \
-  -H "Authorization: Bearer <linked_token_for_harvesthealth>" \
-  "https://huggingface.co/api/spaces/harvesthealth/supermemory/logs/build"
+  -H "Authorization: Bearer $HF_TOKEN" \
+  "https://huggingface.co/api/spaces/harvesthealth/agenticSeek/logs/build"
 ```
 
 ### Run Logs (SSE)
 ```bash
 curl -N \
-  -H "Authorization: Bearer <linked_token_for_harvesthealth>" \
-  "https://huggingface.co/api/spaces/harvesthealth/supermemory/logs/run"
+  -H "Authorization: Bearer $HF_TOKEN" \
+  "https://huggingface.co/api/spaces/harvesthealth/agenticSeek/logs/run"
 ```
 
 ### Notes
@@ -145,19 +149,19 @@ These tests ensure the agentic system can verify the deployment automatically.
 
 ### 1. Health Check
 ```
-GET https://harvesthealth-supermemory.hf.space/health
+GET https://harvesthealth-agenticseek.hf.space/health
 Expected: HTTP 200, body: {"status": "ok"} or similar
 ```
 
 ### 2. API Docs Check
 ```
-GET https://harvesthealth-supermemory.hf.space/api-docs
+GET https://harvesthealth-agenticseek.hf.space/api-docs
 Expected: HTTP 200, valid documentation UI or JSON spec
 ```
 
 ### 3. Functional Endpoint Tests
 
-POST https://harvesthealth-supermemory.hf.space/api/generate
+POST https://harvesthealth-agenticseek.hf.space/api/generate
 Payload:
 ```json
 {
@@ -171,7 +175,7 @@ Expected:
 *Alternative via `gradio_client`:*
 ```python
 from gradio_client import Client
-client = Client("https://harvesthealth-supermemory.hf.space/")
+client = Client("https://harvesthealth-agenticseek.hf.space/")
 result = client.predict(api_input="Test API documentation", api_name="/generate")
 assert len(result) == 2 # two files returned
 ```
