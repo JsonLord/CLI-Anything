@@ -1,3 +1,9 @@
+---
+title: CLI-Anything
+sdk: docker
+app_port: 7860
+---
+
 <h1 align="center"><img src="assets/icon.png" alt="" width="64" style="vertical-align: middle;">&nbsp; CLI-Anything: Making ALL Software Agent-Native</h1>
 
 <p align="center">
